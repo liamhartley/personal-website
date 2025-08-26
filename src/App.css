@@ -1,0 +1,664 @@
+body {
+  font-family: -apple-system, "Helvetica Neue", "Lucida Grande";
+  padding-bottom: 20px;
+  border: 1px solid transparent;
+}
+
+ul li {
+  text-align: center;
+  list-style: inside;
+  padding-right: 50px;
+}
+
+h1 {
+  color: black;
+}
+
+p {
+  color: black;
+}
+
+a:link{
+  color: black;
+  text-decoration: none;
+}
+
+a:visited{
+  color: black;
+}
+
+a:hover{
+  text-decoration: underline;
+}
+
+/* Header and Navigation */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 2px solid black;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header_logo {
+  font-size: 24pt;
+  font-weight: bold;
+  text-decoration: none;
+  color: black;
+}
+
+.header_logo:hover {
+  text-decoration: none;
+  color: black;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navigation a {
+  text-align: center;
+  display: inline-block;
+  padding: 8px 20px;
+  font-weight: bold;
+  font-size: 14pt;
+  border: 2px solid black;
+  text-decoration: none;
+  color: black;
+  background: white;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.navigation a:hover {
+  background: black;
+  color: white;
+  text-decoration: none;
+}
+
+/* Burger Menu */
+.burger_menu {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.burger_line {
+  width: 25px;
+  height: 3px;
+  background: black;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+.burger_menu.active .burger_line:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.burger_menu.active .burger_line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger_menu.active .burger_line:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Mobile Navigation */
+.mobile_navigation {
+  display: none;
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  background: white;
+  border-bottom: 2px solid black;
+  padding: 20px;
+  z-index: 999;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.mobile_navigation.active {
+  display: block;
+}
+
+.mobile_navigation a {
+  display: block;
+  padding: 15px 20px;
+  font-weight: bold;
+  font-size: 16pt;
+  border: 2px solid black;
+  text-decoration: none;
+  color: black;
+  background: white;
+  margin-bottom: 10px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.mobile_navigation a:hover {
+  background: black;
+  color: white;
+  text-decoration: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navigation {
+    display: none;
+  }
+  
+  .burger_menu {
+    display: flex;
+  }
+  
+  .header {
+    padding: 15px 20px;
+  }
+  
+  .header_logo {
+    font-size: 20pt;
+  }
+  
+  .thesis_blocks {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .thesis_blocks {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    max-width: 1000px;
+  }
+}
+
+@media (min-width: 1201px) {
+  .thesis_blocks {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    max-width: 1400px;
+  }
+}
+
+.about_header p{
+  flex: 0 0 45%;
+  text-align: center;
+  padding-bottom: 5px;
+  padding-top: 30px;
+}
+
+/* About Page Content */
+.about-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.about-section {
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.about-section h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 8px;
+}
+
+.about-section p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #333;
+  margin: 0;
+  text-align: justify;
+}
+
+.about_list_box a{
+  border: 2px solid black;
+  text-align: center;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left: 30px;
+  padding-right: 30px;
+  outline-width: 100px;
+  font-weight: bold;
+}
+
+.about_list_box {
+  text-align: center;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.thesis_blocks{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 50px;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+.thesis_block a{
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  text-align: center;
+  display: inline-block;
+  padding-top: 5px;
+  padding-bottom: 0px;
+  padding-left: 5px;
+  padding-right: 5px;
+  font-size: 14pt;
+  border: 2px solid black;
+  margin: 10px;
+  min-width: 100px;
+  max-width: 250px;
+}
+
+.thesis_block p.blurb{
+  text-align: center;
+  display: inline-block;
+  font-size: 12pt;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.thesis_block p.wordcount{
+  text-align: center;
+  display: inline-block;
+  font-size: 10pt;
+}
+
+.thesis_block_no_outline a{
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  text-align: center;
+  display: inline-block;
+  padding-top: 5px;
+  padding-bottom: 0px;
+  padding-left: 5px;
+  padding-right: 5px;
+  font-size: 14pt;
+  margin: 10px;
+  min-width: 100px;
+  max-width: 250px;
+}
+
+.responsive_video{
+    overflow:hidden;
+    padding-bottom:56.25%;
+    position:relative;
+    height:0;
+}
+
+.responsive_video iframe{
+    left:0;
+    top:0;
+    height:100%;
+    width:100%;
+    position:absolute;
+}
+
+.medium {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  max-height: 100%;
+  max-width: 800px;
+}
+
+/* Footer styles */
+.footer {
+  margin-top: 60px;
+  padding: 40px 0;
+  background-color: #f8f8f8;
+  border-top: 1px solid #e0e0e0;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border: 2px solid black;
+  border-radius: 50%;
+  text-decoration: none;
+  color: black;
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+.social-links a:hover {
+  background-color: black;
+  color: white;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Writing Introduction */
+.writing-intro {
+  max-width: 1400px;
+  margin: 0 auto 40px auto;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.writing-intro-container {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.writing-intro h1 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: black;
+  line-height: 1.3;
+}
+
+.writing-intro p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333;
+  margin: 0;
+}
+
+/* Filter Section */
+.filter-section {
+  max-width: 1400px;
+  margin: 0 auto 30px auto;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.filter-button {
+  background: white;
+  border: 1px solid black;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-button:hover {
+  background: black;
+  color: white;
+}
+
+.filter-button.active {
+  background: black;
+  color: white;
+}
+
+/* Improved article styling - inspired by insights page */
+.thesis_blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 15px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Container for all thesis blocks */
+.thesis_blocks_container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.thesis_block {
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+}
+
+.thesis_block:hover {
+  transform: translateY(-2px);
+}
+
+.thesis_block a {
+  display: block;
+  text-decoration: none;
+  color: black;
+  height: 100%;
+}
+
+.thesis_block_header {
+  padding: 0 0 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.thesis_block_title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 10px;
+  color: black;
+}
+
+.thesis_block_meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.thesis_block_category {
+  background: black;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.thesis_block_readtime {
+  font-size: 11px;
+  color: #666;
+  font-weight: 500;
+}
+
+.thesis_block_content {
+  padding: 10px 0 15px 0;
+}
+
+.thesis_block_blurb {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.thesis_block_footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 10px;
+}
+
+.thesis_block_wordcount {
+  font-size: 11px;
+  color: #666;
+  font-weight: 500;
+}
+
+.thesis_block_readmore {
+  background: black;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.thesis_block:hover .thesis_block_readmore {
+  background: #333;
+}
+
+.index_image {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  max-height: 100%;
+  max-width: 800px;
+}
+
+.medium_image {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  max-height: 80%;
+  max-width: 400px;
+  padding-top: 25px
+}
+
+/* Celebratory Featured Section */
+.featured-section {
+  max-width: 1400px;
+  margin: 60px auto 40px auto;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.featured-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.featured-subtitle {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 40px;
+  font-style: italic;
+}
+
+.featured-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.featured-logo {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  border: 1px solid #e8e8e8;
+}
+
+.featured-logo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-color: #000;
+}
+
+.featured-logo img {
+  max-width: 100%;
+  height: auto;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+.index_image_p {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  max-width: 400px;
+  max-height: 100%;
+}
+
+.responsive {
+  max-width: 100%;
+  height: auto;
+}
+
+.line {
+    height: 20px;
+    background-color: black;
+}
+
+.table-responsive {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  margin: 0px auto;
+  text-align: center;
+}
+
+.glossary_table td{
+    border: 1px solid;
+    padding: 5px;
+}
+
+.glossary_table table{
+    margin-left: auto;
+    margin-right: auto;
+}
